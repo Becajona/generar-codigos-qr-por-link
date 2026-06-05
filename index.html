@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Códigos QR</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <h1>Generador de Códigos QR</h1>
+    <input type="text" id="text" placeholder="Ingresa el texto o URL">
+    <button onclick="generateQRCode()">Generar Código QR</button>
+    <br><br>
+
+    <div id="qrcode"></div>
+
+    <script>
+        function generateQRCode() {
+            var text = document.getElementById("text").value;
+            var qrcodeContainer = document.getElementById("qrcode");
+
+            // Limpiar el contenedor
+            qrcodeContainer.innerHTML = "";
+
+            // Verificar si el texto es una URL válida
+            var urlPattern = /^(https?:\/\/[^\s$.?#].[^\s]*)$/;
+            if (urlPattern.test(text)) {
+                // Si es una URL válida, crear un enlace
+                var a = document.createElement("a");
+                a.href = text;
+                a.target = "_blank"; // Abrir en nueva pestaña
+                a.style.display = "inline-block"; // Para que el QR sea clicable
+
+                // Crear el código QR
+                var qrcode = new QRCode(a, {
+                    text: text,
+                    width: 150,
+                    height: 150
+                });
+
+                // Añadir el enlace con el QR al contenedor
+                qrcodeContainer.appendChild(a);
+            } else {
+                // Si no es una URL, solo generar el código QR
+                var qrcode = new QRCode(qrcodeContainer, {
+                    text: text,
+                    width: 150,
+                    height: 150
+                });
+            }
+        }
+    </script>
+</body>
+</html>
